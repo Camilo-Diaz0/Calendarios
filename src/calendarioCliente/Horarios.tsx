@@ -1,8 +1,16 @@
-import dayjs from "dayjs"
+import dayjs, { Dayjs } from "dayjs"
 import { useState, useEffect } from "react"
 
+interface HorariosProps{
+    fecha: Dayjs;
+}
 
-export default function Horarios({fecha}){
+interface DatosHorarios{
+    fecha: string;
+    horarios: string[]
+}
+
+export default function Horarios({fecha}: HorariosProps){
 
     const [horasDis, setHorasDis] = useState([])
 
@@ -11,7 +19,7 @@ export default function Horarios({fecha}){
         fetch("/datosFakes/horariosDisp.json")
             .then(res => res.json())
             .then(data =>{
-                const dato = data.find((item) => item.fecha === fecha.format("YYYY-MM-DD"))
+                const dato = data.find((item: DatosHorarios) => item.fecha === fecha.format("YYYY-MM-DD"))
                 if(dato){
                     setHorasDis(dato.horarios)
                 }

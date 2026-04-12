@@ -5,7 +5,7 @@ import { useState } from "react";
 import Horarios from "./Horarios";
 
 export default function VistaCliente(){
-    const [fecha, setFecha] = useState<Dayjs | null>(dayjs(new Date()));
+    const [fecha, setFecha] = useState<Dayjs>(dayjs(new Date()));
 
 
     return(

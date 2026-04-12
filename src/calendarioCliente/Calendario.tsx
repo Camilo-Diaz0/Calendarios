@@ -1,12 +1,20 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
-import dayjs from 'dayjs';
+import dayjs, { Dayjs } from 'dayjs';
 import { CircularProgress } from '@mui/material';
 
-function Calendario({value, setValue}){
-    const [fechasDis, setFechasDis] = useState([])
+interface CalendarioProps{
+    value: Dayjs;
+    setValue: React.Dispatch<React.SetStateAction<Dayjs>>
+}
+interface DatosFechas{
+    fecha: string
+}
+
+function Calendario({value, setValue} : CalendarioProps){
+    const [fechasDis, setFechasDis] = useState<Dayjs[]>([])
     const [loading, setLoading] = useState(true)
 
     useEffect(() =>{
@@ -15,7 +23,7 @@ function Calendario({value, setValue}){
             fetch("/datosFakes/fechasDisp.json")
                 .then(res => res.json())
                 .then(data => {
-                    const fechas = data.map((item) => dayjs(item.fecha))
+                    const fechas = data.map((item:DatosFechas) => dayjs(item.fecha))
                     setFechasDis(fechas)
                     setLoading(false)
                 })
@@ -29,7 +37,7 @@ function Calendario({value, setValue}){
                     className='nose'
                     value={value} 
                     onChange={newValue => {
-                        if(!value.isSame(newValue, "day")){
+                        if(newValue && !value.isSame(newValue, "day")){
                             setValue(newValue)
                         }
                     }}
