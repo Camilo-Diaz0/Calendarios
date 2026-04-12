@@ -1,0 +1,33 @@
+body{
+    background-color: #9e9e9e;
+}
+.nose{
+    background-color: white;
+    display: flex;
+    padding: 2rem;
+    width: 450px;
+    justify-content: center;
+    flex-direction: column;
+    margin: auto;
+    
+}
+
+/* estilos basicos para las horas */
+.horasContainer{
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    flex-wrap: wrap;
+    
+}
+.horasDis{
+    border: 2px solid #F3F4F6;
+    padding: 12px 12px;
+    color: #fff;
+    border-radius: var(--Radius-Full, 999px);
+    background: var(--Gradients-Gradient-Primary-02, linear-gradient(270deg, #3495D5 -1.6%, #35A7D4 52.25%, #2BADCA 100%));
+}
+.horasDis:hover{
+    cursor: pointer;
+    scale: calc(1.1);
+}
