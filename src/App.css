@@ -1,6 +1,14 @@
 body{
     background-color: #9e9e9e;
 }
+.containerApp{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+    gap: 20px;
+}
+/* estilos de CalendarioCliente */
 .nose{
     background-color: white;
     display: flex;
@@ -30,4 +38,11 @@ body{
 .horasDis:hover{
     cursor: pointer;
     scale: calc(1.1);
+}
+
+/* Estilos para Calendario proovedor */
+.containerBigCal{
+    margin: auto;
+    width: 85%;
+    background-color: white;
 }
