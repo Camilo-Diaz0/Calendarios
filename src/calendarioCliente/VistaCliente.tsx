@@ -1,11 +1,9 @@
-import type { Dayjs } from "dayjs";
 import Calendario from "./Calendario";
-import dayjs from "dayjs";
 import { useState } from "react";
 import Horarios from "./Horarios";
 
 export default function VistaCliente(){
-    const [fecha, setFecha] = useState<Dayjs>(dayjs(new Date()));
+    const [fecha, setFecha] = useState<Date>(new Date());
 
 
     return(

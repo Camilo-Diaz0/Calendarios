@@ -1,6 +1,6 @@
 
 import './App.css'
-import VistaCliente from './pruebas/VistaCliente'
+import VistaCliente from './calendarioCliente/VistaCliente'
 
 
 

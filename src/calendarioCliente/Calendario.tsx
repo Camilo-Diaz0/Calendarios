@@ -1,20 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
-import dayjs, { Dayjs } from 'dayjs';
+import { isSameDay, parseISO } from 'date-fns';
 import { CircularProgress } from '@mui/material';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
+import { es } from 'date-fns/locale';
 
 interface CalendarioProps{
-    value: Dayjs;
-    setValue: React.Dispatch<React.SetStateAction<Dayjs>>
+    value: Date;
+    setValue: React.Dispatch<React.SetStateAction<Date>>
 }
 interface DatosFechas{
     fecha: string
 }
 
 function Calendario({value, setValue} : CalendarioProps){
-    const [fechasDis, setFechasDis] = useState<Dayjs[]>([])
+    const [fechasDis, setFechasDis] = useState<Date[]>([])
     const [loading, setLoading] = useState(true)
 
     useEffect(() =>{
@@ -22,8 +23,8 @@ function Calendario({value, setValue} : CalendarioProps){
 
             fetch("/datosFakes/fechasDisp.json")
                 .then(res => res.json())
-                .then(data => {
-                    const fechas = data.map((item:DatosFechas) => dayjs(item.fecha))
+                .then((data: DatosFechas[]) => {
+                    const fechas = data.map((item) => parseISO(item.fecha))
                     setFechasDis(fechas)
                     setLoading(false)
                 })
@@ -32,12 +33,12 @@ function Calendario({value, setValue} : CalendarioProps){
 
     return(
         <div >
-            <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={es}>
                 <DateCalendar
                     className='nose'
                     value={value} 
                     onChange={newValue => {
-                        if(newValue && !value.isSame(newValue, "day")){
+                        if(newValue && !isSameDay(value, newValue)){
                             setValue(newValue)
                         }
                     }}
@@ -48,7 +49,7 @@ function Calendario({value, setValue} : CalendarioProps){
                     shouldDisableDate={(date) => {
         
                         return !fechasDis.some(
-                        (d) => d.isSame(date, "day")
+                        (d) => isSameDay(d, date)
                         );
                     }}
                     sx={{
