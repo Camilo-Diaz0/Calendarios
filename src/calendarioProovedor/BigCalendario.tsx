@@ -9,11 +9,14 @@ interface EventosType{
     start: Date;
     end: Date;
     estado: string
+    id : number
 }
 interface HorasProvType{
     fecha: string;
-    hora: string;
+    horaInicio: string;
+    horaFin : string;
     estado: string;
+    id : number;
 }
 
 const locales = { es };
@@ -32,9 +35,9 @@ export default function BigCalendario(){
     const [fecha, setFecha] = useState(new Date())
 
     useEffect(() =>{
-        fetch("/datosFakes/horariosProv.json")
+        fetch("http://localhost:8081/api/horarios/getAll/1")
             .then(res => res.json())
-            .then(data =>{
+            .then((data : HorasProvType[]) =>{
                 const evs = mapHorariosToEventos(data);
                 setEventos(evs);
             })
@@ -81,15 +84,15 @@ function mapHorariosToEventos(data: HorasProvType[]) {
   return data.flatMap(item =>{
 
       const fechaBase = parseISO(item.fecha);
-      const start = parse(item.hora, "HH:mm", fechaBase);
-      const end = parse(item.hora, "HH:mm", fechaBase);
-      end.setMinutes(end.getMinutes() + 59); // duración aprox 1h
-
+      const start = parse(item.horaInicio, "HH:mm:ss", fechaBase);
+      const end = parse(item.horaFin, "HH:mm:ss", fechaBase);
+      
       return {
-        title: `${item.estado} ${item.hora}`,
+        title: `${item.estado} ${item.horaInicio}`,
         start,
         end,
-        estado: item.estado
+        estado: item.estado,
+        id: item.id
       
         }
     });
